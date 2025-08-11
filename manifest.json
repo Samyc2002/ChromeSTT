@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Speech to Text Input",
+  "version": "1.0",
+  "description": "Convert speech to text with keyboard shortcut (Ctrl+Shift+S)",
+  "permissions": ["activeTab", "scripting", "storage", "notifications"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "toggle-recording": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Start/stop speech to text recording"
+    }
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Speech to Text Settings"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["content.js"],
+      "matches": ["https://*/*", "http://*/*"]
+    }
+  ]
+}
